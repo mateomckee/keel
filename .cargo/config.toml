@@ -1,0 +1,12 @@
+[build]
+target = "aarch64-unknown-none-softfloat"
+
+[target.aarch64-unknown-none-softfloat]
+rustflags = [
+    "-C", "link-arg=--script=linker.ld",
+    "-C", "target-cpu=cortex-a72",
+]
+
+[unstable]
+build-std = ["core", "compiler-builtins"]
+build-std-features = ["compiler-builtins-mem"]
